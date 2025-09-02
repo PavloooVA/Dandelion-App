@@ -177,15 +177,16 @@ export default function CreateProducts() {
 
           <Text className="font-bold text-2xl text-center py-6">Registro de Productos</Text>
           <ImageSelected uri={imageUrl}/>
-
-          <ActionButton 
-            label={'Seleccionar imagen'} 
-            bgColor={'dan-blue-600'} 
-            primary={false}
-            onPress={handleSelectImage}
-          >
-            <AddImage color={'#224c7a'} className="pr-2"/>
-          </ActionButton>
+          <View className="mt-6">
+            <ActionButton 
+              label={'Seleccionar imagen'} 
+              bgColor={'dan-blue-600'} 
+              primary={false}
+              onPress={handleSelectImage}
+            >
+              <AddImage color={'#224c7a'} className="pr-2"/>
+            </ActionButton>
+          </View>
 
           <View className="pt-10">
             <Controller
@@ -241,6 +242,7 @@ export default function CreateProducts() {
             />
           </View>
 
+          <View className="mt-6">
           <ActionButton 
             label={'Guardar producto'} 
             bgColor={'dan-blue-600'} 
@@ -249,6 +251,7 @@ export default function CreateProducts() {
           >
             <SaveIcon color={'white'} className="pr-2"/>
           </ActionButton>
+          </View>
 
           { loading && <LoadIndicator color={'#224c7a'}/> }
 

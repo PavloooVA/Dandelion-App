@@ -1,36 +1,39 @@
 
-import React, { useEffect, useState } from 'react'
+import React, { useCallback, useEffect, useState } from 'react'
 import Screen from '../../components/ScreenLayout'
 import { FlatList, ScrollView, Text, View } from 'react-native'
 import ConfigProduct from '../../components/ConfigProduct'
 import { supabase } from '../../lib/supabase.config'
 import LoadIndicator from '../../components/LoadIndicator'
+import { useFocusEffect } from 'expo-router'
 
 export default function ConfigProducts () {
 
   const [loading, setLoading] = useState(true)
   const [products, setProducts] = useState([])
 
-  useEffect(() => {
-    const fetchProducts = async () => {
-      try {
-        const { data, error } = await supabase.from('products').select('id, name, cost, image');
-
-        if (error) {
-          console.log('Error al obtener la informacion: ', error);
-          setLoading(false)
-        } else {
-          setProducts(data || [])
-          setLoading(false)
-        }
-      } catch (error) {
-        
+  const getProducts = useCallback( async () => {
+    try {
+      //setLoading(true)
+      const { data, error } = await supabase.from('products').select('id, name, cost, image');
+      
+      if (error) {
+        console.log('Error al obtener la informacion: ', error);
+        setLoading(false)
+      } else {
+        setProducts(data || [])
+        setLoading(false)
       }
+    } catch (error) { 
+
     }
-
-    fetchProducts()
-
   }, [])
+
+  useFocusEffect(
+    useCallback(() => {
+      getProducts()
+    }, [getProducts])
+  )
 
   if (loading) {
     return ( <LoadIndicator color={'#224c7a'}/> )
@@ -40,7 +43,7 @@ export default function ConfigProducts () {
   return (
     <Screen>
       <View className=" justify-center items-center">
-        <Text>Configuracion de Productos</Text>
+        <Text style={{ fontFamily: 'Chewy-Regular'}}>Configuracion de Productos</Text>
         <Text>Oprime el producto para abrir la configuracion</Text>
       </View>
       { products.length === 0 ? (

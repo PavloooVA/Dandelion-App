@@ -61,3 +61,7 @@ export const AlertIcon = (props) => (
 export const DoneIcon = (props) => (
   <FontAwesome5 name="check-circle" size={24} color="black" {...props} />
 )
+
+export const EmptyIcon = (props) => (
+  <MaterialCommunityIcons name="delete-empty" size={24} color="black" {...props} />
+)

@@ -11,6 +11,7 @@ import ModalAlert from '../components/ModalAlert'
 import { supabase } from '../lib/supabase.config'
 import LoadIndicator from '../components/LoadIndicator'
 import ModalAction from '../components/ModalAction'
+import * as ImagePicker from 'expo-image-picker'
 
 export default function ProductDetail() {
 
@@ -19,6 +20,7 @@ export default function ProductDetail() {
   const [showModalAlert, setShowModalAlert] = useState(false)
   const [product, setProduct] = useState(null)
   const [loading, setLoading] = useState(true)
+  const [newImageUrl, setNewImageUrl] = useState('')
   const [loadUpdate, setLoadUpdate] = useState(false)
   const [modalContent, setModalContent] = useState({
     title: '',
@@ -26,7 +28,8 @@ export default function ProductDetail() {
     type: 'success'
   })
   
-  const router = useRouter()
+  const router = useRouter();
+  
 
   const {
     control,
@@ -70,15 +73,107 @@ export default function ProductDetail() {
     getProductById()
   }, [productId, setValue])
 
+  const handleSelectImage = async () => {
+    const result = await ImagePicker.launchImageLibraryAsync({
+      mediaTypes:['images'],
+      allowsEditing: true,
+      aspect: [1, 1],
+      quality: 1
+    })
+
+    if(!result.canceled) {
+      setNewImageUrl(result.assets[0].uri)
+    }
+  }
+
+  const updateImage = async (uri, newProductData) => {
+
+    try {
+      const fileExt = uri.split('.').pop()
+      const fileName = `${newProductData.product}_${Date.now()}.${fileExt}`
+
+
+      const formData = new FormData();
+      formData.append('file', {
+        uri: uri,
+        type: `image/${fileExt}`,
+        name: fileName
+      })
+
+      const {data, error} = await supabase
+        .storage
+        .from('dandelion-products')
+        .update(fileName, formData, {
+          cacheControl: '3600',
+          upsert: true
+        })
+
+        if (error) {
+          console.log('Error al subir la imagen: ', error); 
+          return product.image
+        } else {
+          console.log(data);
+        }
+
+      const { data: publicUrl} = supabase
+        .storage
+        .from('dandelion-products')
+        .getPublicUrl(fileName)
+
+      console.log('Imagen subida: ', publicUrl);
+      return publicUrl.publicUrl
+    } catch (error) {
+      console.log(error);
+    }
+  } 
+
+  const updateProduct = async (newProductData) => {
+    setLoadUpdate(true)
+    setShowModalAction(!showModalAction)
+    try {
+
+      let newImagePublicUrl = product.image
+
+      if (newImageUrl) {
+        newImagePublicUrl = await updateImage(newImageUrl, newProductData)
+      }
+      const {data, error}  = await supabase
+      .from('products')
+      .update({
+        name: newProductData.product,
+        cost: parseFloat(newProductData.cost),
+        image: newImagePublicUrl
+      })
+      .eq('id', productId).select()
+
+      if (error) {
+        console.log('No se actualizaron los datos: ', error );
+      } else {
+        setLoadUpdate(false)
+
+        setModalContent({
+          title: '¡Producto Actualizado!',
+          message: 'El producto se ha actualizado con exito.',
+          type: 'success'
+        })
+
+        setShowModalAlert(!showModalAlert)
+        setTimeout(() => {
+          router.dismissTo('/config_products')
+        }, 2000);
+      }
+    } catch (error) {
+      console.log(error);
+    }
+  }
+
   const deleteImage = async () => {
 
     try {
-
+      const imagePath = product.image.split('/').pop();
       if (product.image === null) {
        return true
       }
-
-      const imagePath = product.image.split('/').pop();
 
       const { data, error } = await supabase
       .storage
@@ -115,6 +210,7 @@ export default function ProductDetail() {
         setModalContent({
           title: '¡Producto eliminado!',
           message: 'El producto se ha eliminado con exito.',
+          type: 'success'
         })
 
         setShowModalAlert(!showModalAlert)
@@ -123,8 +219,6 @@ export default function ProductDetail() {
           router.dismissTo('/config_products')
         }, 2000);
 
-        
-        
       }
     } catch (error) {
       console.log(error);
@@ -143,12 +237,24 @@ export default function ProductDetail() {
 
   }
 
+    const toogleModalUpdateImage = () => {
+
+    toogleModalAction();
+
+    setModalContent({
+      title: '¡PRODUCTO SIN IMAGEN!',
+      message: 'No se selecciono imagen para este producto. ¿Desea continuar?',
+      type: 'warning'
+    })
+  }
+
   const toogleModalDelete = () => {
     toogleModalAction()
     
     setModalContent({
       title: '¿Eliminar producto?',
-      message: 'Esta accion no se puede deshacer'
+      message: 'Esta accion no se puede deshacer',
+      type: 'delete'
     })
 
   }
@@ -159,6 +265,18 @@ export default function ProductDetail() {
 
     const toogleModalAction = () => {
     setShowModalAction(!showModalAction)
+  }
+
+  const onError = (errors) => {
+    const firstError = Object.values(errors)[0]?.message;
+
+    setModalContent({
+      title: '¡DATOS FALTANTES!',
+      message: firstError || 'Faltan datos',
+      type: 'warning'
+    })
+    setShowModalAction(false)
+    setShowModalAlert(!showModalAlert)
   }
 
   return (
@@ -174,16 +292,17 @@ export default function ProductDetail() {
           <>
             <ScrollView showsVerticalScrollIndicator={false}>
               <Text className="font-bold text-2xl text-center py-6">Configuracion de Productos</Text>
-              <ImageSelected uri={product.image}/>
-
+              <ImageSelected uri={newImageUrl || product.image}/>
+              <View className="mt-6">
               <ActionButton 
                 label={'Seleccionar imagen'} 
                 bgColor={'dan-blue-600'} 
                 primary={false}
-                onPress={'handleSelectImage'}
+                onPress={handleSelectImage}
               >
                 <AddImage color={'#224c7a'} className="pr-2"/>
               </ActionButton>
+              </View>
     
               <View className="pt-10">
                 <Controller
@@ -239,12 +358,12 @@ export default function ProductDetail() {
                 />
               </View>
     
-              <View className="flex-row justify-around items-center">
+              <View className="flex-row justify-around items-center mt-6">
               <ActionButton 
                 label={'Actualizar producto'} 
                 bgColor={'dan-blue-600'} 
                 primary={true}
-                onPress={toogleModalUpdate}
+                onPress={!product.image && !newImageUrl ? toogleModalUpdateImage : toogleModalUpdate}
               >
                 <EditProduct color={'white'} className="pr-2"/>
               </ActionButton>
@@ -267,16 +386,16 @@ export default function ProductDetail() {
               title={modalContent.title}
               label={modalContent.message}
               labelPrimaryButton={'Cancelar'}
-              labelSecondaryButton={modalContent.type === 'update' ? 'Actualizar' : 'Eliminar'}
-              primaryAction={showModalAction && toogleModalUpdate}
-              secondaryAction={showModalAction ? '' : deleteProduct}
+              labelSecondaryButton={modalContent.type === 'delete' ? 'Eliminar' : 'Actualizar'}
+              primaryAction={toogleModalAction}
+              secondaryAction={modalContent.type === 'delete' ? deleteProduct : handleSubmit(updateProduct, onError)}
             />
             
              <ModalAlert
               effect={showModalAlert}
               title={modalContent.title}
               label={modalContent.message}
-              labelButton={modalContent.type === 'success' ? '¡HECHO!' : '¡OK!'}
+              labelButton={modalContent.type === 'success' ? 'Redirigiendo...' : '¡OK!'}
               onPress={toogleModalAlert}
             >
               { modalContent.type === 'success' ? ( <DoneIcon color={'green'} size={50}/> ) : ( <AlertIcon color={'#EBC62A'} size={50} /> )}

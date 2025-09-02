@@ -15,7 +15,9 @@ export default function ModalAlert({children, effect, title, label, labelButton,
             <Text className='text-2xl font-bold text-dan-blue-600'>{title}</Text>
             <Text className='py-3 text-center font-normal text-dan-blue-500'>{label}</Text>
               {children}
-            <ActionButton label={labelButton} bgColor={'dan-blue-600'} primary={true} onPress={onPress}/>
+            <View className="pt-3">
+              <ActionButton label={labelButton} bgColor={'dan-blue-600'} primary={true} onPress={onPress}/>
+            </View>
           </View>
         </View>
       </Modal>

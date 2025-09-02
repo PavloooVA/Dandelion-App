@@ -1,27 +1,50 @@
 import { View, Text, Pressable } from 'react-native'
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Product from './Product'
 import { MinusIcon, PlusIcon } from './Icons'
 
-export default function ViewProduct({product}) {
-
+export default function ViewProduct({product, onQuantityChange, resetQuantity}) {
   const [pieces, setPieces] = useState(0)
+
+  useEffect(() => {
+    if(resetQuantity > 0){
+      setPieces(0)
+    }
+  }, [resetQuantity])
+
+  const incrementPieces = () => {
+    const newPieces = pieces + 1
+    setPieces(newPieces)
+    if (onQuantityChange) {
+      onQuantityChange(product, newPieces)
+    }
+  }
+  
+  const decrementPieces = () => {
+    if (pieces > 0) {
+      const newPieces = pieces - 1
+      setPieces(newPieces)
+      if (onQuantityChange) {
+        onQuantityChange(product, newPieces)
+      }
+    }
+  }
 
   return (
     <View className="flex rounded-lg bg-dan-blue-500 p-2 mb-8 w-48">
       <Product product={product}/>
       <View className='flex flex-row bg-white items-center rounded-2xl justify-evenly mx-4'>
         <Pressable
-          className="active:opacity-80"
-          onPress={() => setPieces(pieces-1)}
+          className={`active:opacity-80 ${ pieces === 0 ? 'opacity-50' : ''}`}
+          onPress={decrementPieces}
           disabled={pieces === 0}
         >
-          <MinusIcon size={30} color={'#224c7a'}/>
+          <MinusIcon size={30} color={`${pieces === 0 ? '#9CA3AF' : '#224c7a'}`}/>
         </Pressable>
-        <Text>{pieces}</Text>
+        <Text className="font-medium text-lg">{pieces}</Text>
         <Pressable
           className="active:opacity-80"
-          onPress={() => setPieces(pieces+1)}
+          onPress={incrementPieces}
         >
           <PlusIcon size={30} color={'#224c7a'}/>
         </Pressable>
