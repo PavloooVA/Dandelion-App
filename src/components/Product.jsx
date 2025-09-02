@@ -19,7 +19,7 @@ export default function Product({product}) {
       />
       )}
       <Text className='py-2 text-white font-bold'>{product.name}</Text>
-      <Text className='py-2 text-white'>Precio: $ {product.cost}</Text>
+      <Text className='py-2 text-white'>Precio: $ {product.price}</Text>
     </View>
   )
 }

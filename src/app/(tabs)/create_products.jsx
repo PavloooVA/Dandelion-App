@@ -35,7 +35,7 @@ export default function CreateProducts() {
   } = useForm({
     defaultValues: {
       product: '',
-      cost: '',
+      price: '',
       image: ''
     }
   })
@@ -120,7 +120,7 @@ export default function CreateProducts() {
         .from('products')
         .insert({
           name: productData.product,
-          cost: productData.cost,
+          price: productData.price,
           image: imagePublicUrl
         }).select()
 
@@ -227,18 +227,18 @@ export default function CreateProducts() {
 
               render={({ field: {onChange, value} }) => (
                 <InputProduct 
-                  label={' 00.00'} 
+                  label={' 00'} 
                   inputMode={false} 
                   keyType={false}
                   value={value}
                   onChangeText={onChange}
-                  error={errors.cost?.message}
+                  error={errors.price?.message}
                   >
                   <DollarIcon color={"#224c7a"} size={24} className="p-2"/>
                 </InputProduct>
               )} 
 
-              name='cost'
+              name='price'
             />
           </View>
 

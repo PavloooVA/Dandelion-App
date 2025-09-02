@@ -15,7 +15,7 @@ export default function ConfigProducts () {
   const getProducts = useCallback( async () => {
     try {
       //setLoading(true)
-      const { data, error } = await supabase.from('products').select('id, name, cost, image');
+      const { data, error } = await supabase.from('products').select('id, name, price, image');
       
       if (error) {
         console.log('Error al obtener la informacion: ', error);
@@ -42,14 +42,14 @@ export default function ConfigProducts () {
 
   return (
     <Screen>
-      <View className=" justify-center items-center">
-        <Text style={{ fontFamily: 'Chewy-Regular'}}>Configuracion de Productos</Text>
-        <Text>Oprime el producto para abrir la configuracion</Text>
+      <View className="mb-4 pt-4 justify-center items-center">
+        <Text className="font-bold text-2xl">Configuración de Productos</Text>
+        <Text className="font-light italic">Oprime el producto para abrir la configuración</Text>
       </View>
       { products.length === 0 ? (
-        <View className="flex justify-center items-center">
+        <View className="flex-1 justify-center items-center">
           <Text className="font-bold text-dan-blue-600">¡Aun no hay productos registrados!</Text>
-          <Text className="font-normal text-dan-blue-600">Visita la pantalla "Agregar Producto" para agregar un nuevo producto.</Text>
+          <Text>Visita la pantalla "Agregar producto"</Text>
         </View>
       ) : (
         <View className="">

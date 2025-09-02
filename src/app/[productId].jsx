@@ -39,7 +39,7 @@ export default function ProductDetail() {
   } = useForm({
     defaultValues: {
       product: '',
-      cost: '',
+      price: '',
       image: ''
     }
   })
@@ -50,7 +50,7 @@ export default function ProductDetail() {
 
         const {data, error} = await supabase
         .from('products')
-        .select('name, cost, image')
+        .select('name, price, image')
         .eq('id', productId)
         .single();
 
@@ -59,10 +59,10 @@ export default function ProductDetail() {
         } else {
           setProduct({
             ...data,
-            cost: data.cost ? data.cost.toString() : ''
+            price: data.price ? data.price.toString() : ''
           })
           setValue('product', data.name || '');
-          setValue('cost', data.cost ? data.cost.toString() : '')
+          setValue('price', data.price ? data.price.toString() : '')
           setLoading(false)
         }
       } catch (error) {
@@ -141,7 +141,7 @@ export default function ProductDetail() {
       .from('products')
       .update({
         name: newProductData.product,
-        cost: parseFloat(newProductData.cost),
+        price: parseFloat(newProductData.price),
         image: newImagePublicUrl
       })
       .eq('id', productId).select()
@@ -291,7 +291,7 @@ export default function ProductDetail() {
         ) : (
           <>
             <ScrollView showsVerticalScrollIndicator={false}>
-              <Text className="font-bold text-2xl text-center py-6">Configuracion de Productos</Text>
+              <Text className="font-bold text-2xl text-center py-6">Configuración de Productos</Text>
               <ImageSelected uri={newImageUrl || product.image}/>
               <View className="mt-6">
               <ActionButton 
@@ -348,13 +348,13 @@ export default function ProductDetail() {
                       keyType={false}
                       value={value}
                       onChangeText={onChange}
-                      error={errors.cost?.message}
+                      error={errors.price?.message}
                       >
                       <DollarIcon color={"#224c7a"} size={24} className="p-2"/>
                     </InputProduct>
                   )} 
     
-                  name='cost'
+                  name='price'
                 />
               </View>
     

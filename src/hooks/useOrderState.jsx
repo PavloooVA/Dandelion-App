@@ -34,7 +34,7 @@ export const useOrderState = () => {
   }, [])
 
   const getTotal = () => {
-    return orderItems.reduce((total, item) => total + (item.cost * item.quantity), 0)
+    return orderItems.reduce((total, item) => total + (item.price * item.quantity), 0)
   }
 
   const getItemCount = () => {

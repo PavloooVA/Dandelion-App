@@ -8,12 +8,12 @@ const orderToCSVRows = (orderData, totalAmount) => {
   const currentDate = new Date().toLocaleDateString('es-ES')
 
   const rows = orderData.map((item, index) => {
-    const subtotal = (item.cost * item.quantity).toFixed(2);
+    const subtotal = (item.price * item.quantity).toFixed(2);
     return [
       index === 0 ? `"${currentDate}"` : '""',
       `"${item.name}"`,
       item.quantity,
-      item.cost.toFixed(2),
+      item.price.toFixed(2),
       subtotal,
       index === 0 ? totalAmount.toFixed(2) : '""'
     ].join(',')

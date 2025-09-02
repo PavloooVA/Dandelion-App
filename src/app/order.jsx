@@ -124,10 +124,10 @@ export default function OrderScreen() {
                       {item.quantity}
                     </Text>
                     <Text className="text-gray-700 w-20 text-center">
-                      ${item.cost?.toFixed(2) || '0.00'}
+                      ${item.price?.toFixed(2) || '0.00'}
                     </Text>
                     <Text className="text-dan-blue-600 font-semibold w-24 text-right">
-                      ${((item.cost || 0) * (item.quantity || 0)).toFixed(2)}
+                      ${((item.price || 0) * (item.quantity || 0)).toFixed(2)}
                     </Text>
                   </View>
                 </View>
