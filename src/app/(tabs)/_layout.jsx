@@ -11,7 +11,7 @@ export default function TabsLayout() {
         }}
       >
         <Tabs.Screen
-          name='products'
+          name='index'
           options={{
             title: "Productos",
             tabBarIcon: ({color}) => <StoreIcon color={color}/>

@@ -1,14 +1,14 @@
-import { View, Text, ScrollView, FlatList } from 'react-native'
-import React, { useCallback, useEffect, useState } from 'react'
+import { useCallback, useState } from 'react'
+import { View, Text, FlatList } from 'react-native'
+import { useFocusEffect } from 'expo-router'
 import Screen from '../../components/ScreenLayout'
 import ViewProduct from '../../components/ViewProduct'
-import { supabase } from '../../lib/supabase.config'
 import LoadIndicator from '../../components/LoadIndicator'
-import { useFocusEffect } from 'expo-router'
 import OrderBar from '../../components/OrderBar'
 import { useOrderState } from '../../hooks/useOrderState'
+import { supabase } from '../../lib/supabase.config'
 
-export default function Products() {
+export default function Index() {
 
   const [loading, setLoading] = useState(true)
   const [products, setProducts] = useState([])
@@ -37,7 +37,7 @@ export default function Products() {
   )
 
   if (loading) {
-    return ( <LoadIndicator color={'#224c7a'}/> )
+    return ( <Screen><LoadIndicator color={'#224c7a'}/></Screen> )
   }
 
   return (

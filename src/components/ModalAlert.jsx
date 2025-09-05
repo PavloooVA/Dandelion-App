@@ -1,7 +1,5 @@
-import { View, Text, Modal, Pressable } from 'react-native'
-import React from 'react'
+import { View, Text, Modal } from 'react-native'
 import ActionButton from './ActionButton'
-import { AddImage } from './Icons'
 
 export default function ModalAlert({children, effect, title, label, labelButton, onPress}) {
   return (

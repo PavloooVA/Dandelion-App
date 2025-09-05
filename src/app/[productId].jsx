@@ -1,17 +1,17 @@
-import { View, Text, Image, ScrollView, ActivityIndicator } from 'react-native'
-import React, { useEffect, useState } from 'react'
-import Screen from '../components/ScreenLayout'
-import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
-import ImageSelected from '../components/ImageSelected'
+import { useEffect, useState } from 'react'
+import { View, Text, ScrollView } from 'react-native'
 import { Controller, useForm } from 'react-hook-form'
+import { Stack, useLocalSearchParams, useRouter } from 'expo-router'
+import * as ImagePicker from 'expo-image-picker'
+import ImageSelected from '../components/ImageSelected'
+import Screen from '../components/ScreenLayout'
 import InputProduct from '../components/InputProduct'
-import { AddImage, AlertIcon, DeleteProduct, DollarIcon, DoneIcon, EditProduct, ProductIcon, SaveIcon } from '../components/Icons'
 import ActionButton from '../components/ActionButton'
 import ModalAlert from '../components/ModalAlert'
-import { supabase } from '../lib/supabase.config'
 import LoadIndicator from '../components/LoadIndicator'
 import ModalAction from '../components/ModalAction'
-import * as ImagePicker from 'expo-image-picker'
+import { AddImage, AlertIcon, DeleteProduct, DollarIcon, DoneIcon, EditProduct, ProductIcon } from '../components/Icons'
+import { supabase } from '../lib/supabase.config'
 
 export default function ProductDetail() {
 
@@ -159,7 +159,7 @@ export default function ProductDetail() {
 
         setShowModalAlert(!showModalAlert)
         setTimeout(() => {
-          router.dismissTo('/config_products')
+          router.back('/config_products')
         }, 2000);
       }
     } catch (error) {
@@ -216,7 +216,7 @@ export default function ProductDetail() {
         setShowModalAlert(!showModalAlert)
 
         setTimeout(() => {
-          router.dismissTo('/config_products')
+          router.back('/config_products')
         }, 2000);
 
       }

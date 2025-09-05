@@ -1,5 +1,4 @@
 import { View, Text, Modal } from 'react-native'
-import React from 'react'
 import { AlertIcon } from './Icons'
 import ActionButton from './ActionButton'
 

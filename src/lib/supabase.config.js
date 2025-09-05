@@ -1,8 +1,8 @@
 import { createClient } from '@supabase/supabase-js'
 import Constants from 'expo-constants'
 
-const supabaseUrl = Constants.expoConfig?.extra?.dandelionUrl
-const supabaseKey = Constants.expoConfig?.extra?.dandelionAnonKey
+const supabaseUrl = Constants.expoConfig?.extra?.supabaseUrl
+const supabaseKey = Constants.expoConfig?.extra?.supabaseKey
 
 const supabase = createClient(supabaseUrl, supabaseKey)
 

@@ -1,5 +1,4 @@
-import { View, Text, Pressable, Image } from 'react-native'
-import React from 'react'
+import { View, Text, Image } from 'react-native'
 
 export default function Product({product}) {
   return (
@@ -18,7 +17,7 @@ export default function Product({product}) {
           className='w-40 h-40 rounded-md shadow-xl shadow-white'
       />
       )}
-      <Text className='py-2 text-white font-bold'>{product.name}</Text>
+      <Text className='py-2 text-white font-bold text-center'>{product.name}</Text>
       <Text className='py-2 text-white'>Precio: $ {product.price}</Text>
     </View>
   )

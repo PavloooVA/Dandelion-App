@@ -1,5 +1,4 @@
-import { View, Text, TextInput } from 'react-native'
-import React from 'react'
+import { View, TextInput } from 'react-native'
 
 export default function InputProduct({
   children, 

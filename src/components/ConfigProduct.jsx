@@ -1,5 +1,4 @@
-import { View, Text, Pressable } from 'react-native'
-import React from 'react'
+import { Pressable } from 'react-native'
 import Product from './Product'
 import { Link } from 'expo-router'
 

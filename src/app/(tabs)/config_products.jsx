@@ -1,11 +1,11 @@
 
-import React, { useCallback, useEffect, useState } from 'react'
-import Screen from '../../components/ScreenLayout'
-import { FlatList, ScrollView, Text, View } from 'react-native'
-import ConfigProduct from '../../components/ConfigProduct'
-import { supabase } from '../../lib/supabase.config'
-import LoadIndicator from '../../components/LoadIndicator'
+import { useCallback, useState } from 'react'
+import { FlatList,  Text, View } from 'react-native'
 import { useFocusEffect } from 'expo-router'
+import Screen from '../../components/ScreenLayout'
+import ConfigProduct from '../../components/ConfigProduct'
+import LoadIndicator from '../../components/LoadIndicator'
+import { supabase } from '../../lib/supabase.config'
 
 export default function ConfigProducts () {
 
@@ -14,7 +14,6 @@ export default function ConfigProducts () {
 
   const getProducts = useCallback( async () => {
     try {
-      //setLoading(true)
       const { data, error } = await supabase.from('products').select('id, name, price, image');
       
       if (error) {
@@ -36,7 +35,7 @@ export default function ConfigProducts () {
   )
 
   if (loading) {
-    return ( <LoadIndicator color={'#224c7a'}/> )
+    return ( <Screen><LoadIndicator color={'#224c7a'}/></Screen> )
   }
 
 
@@ -44,7 +43,7 @@ export default function ConfigProducts () {
     <Screen>
       <View className="mb-4 pt-4 justify-center items-center">
         <Text className="font-bold text-2xl">Configuración de Productos</Text>
-        <Text className="font-light italic">Oprime el producto para abrir la configuración</Text>
+        <Text className="pt-2 text-base">Oprime el producto para abrir la configuración</Text>
       </View>
       { products.length === 0 ? (
         <View className="flex-1 justify-center items-center">
@@ -52,7 +51,7 @@ export default function ConfigProducts () {
           <Text>Visita la pantalla "Agregar producto"</Text>
         </View>
       ) : (
-        <View className="">
+        <View className="flex-1">
         <FlatList
           data={products}
           keyExtractor={product => product.id}

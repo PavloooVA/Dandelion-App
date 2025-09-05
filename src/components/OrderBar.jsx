@@ -1,7 +1,6 @@
-import { View, Text, Modal } from 'react-native'
-import React from 'react'
+import { View, Text } from 'react-native'
 import ActionButton from './ActionButton'
-import { DeleteProduct, EmptyIcon, ProductIcon } from './Icons'
+import { EmptyIcon, ProductIcon } from './Icons'
 import { useRouter } from 'expo-router'
 
 export default function OrderBar({ orderState }) {
@@ -36,6 +35,7 @@ export default function OrderBar({ orderState }) {
             bgColor={'dan-red-600'}
             primary={false}
             onPress={handleClearOrder}
+            disabled={total === 0 ? true : false}
           >
             <EmptyIcon color={'#A82D1D'} size={25}/>
           </ActionButton>

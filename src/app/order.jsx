@@ -1,16 +1,18 @@
+import { useState, useEffect } from 'react'
 import { View, Text, ScrollView, Pressable } from 'react-native'
-import React, { useState, useEffect } from 'react'
 import { useRouter, useLocalSearchParams } from 'expo-router'
 import Screen from '../components/ScreenLayout'
-import saveOrderToCSV from '../lib/toCsv'
 import ModalAlert from '../components/ModalAlert'
 import { AlertIcon, DoneIcon } from '../components/Icons'
 import LoadIndicator from '../components/LoadIndicator'
+import { useOrderState } from '../hooks/useOrderState'
+import saveOrderToCSV from '../lib/toCsv'
 
 export default function OrderScreen() {
   const router = useRouter()
   const params = useLocalSearchParams()
   const [showModal, setShowModal] = useState(false)
+  const orderState = useOrderState()
   const [modal, setModal] = useState({
     title: '',
     message: '',
@@ -46,6 +48,12 @@ export default function OrderScreen() {
     }
   }, [params.orderData, loaded])
 
+  useEffect(() => {
+    return () => {
+      orderState.clearOrder()
+    }
+  }, [])
+
   const confirmOrder = async() => {
     try {
       const saved = await saveOrderToCSV(orderItems, total)
@@ -54,6 +62,7 @@ export default function OrderScreen() {
         console.log('Orden guardada');
         modalContent('ARCHIVO GUARDADO', 'El archivo se ha guardado en /Documents/DandelionOrders', 'success')
         setShowModal(!showModal)
+        
       }
     } catch (error) {
       console.log('error al guardar orden', error);
@@ -63,7 +72,7 @@ export default function OrderScreen() {
 
   const navigateProducts = () => {
     setShowModal(!showModal)
-    router.replace('/(tabs)/products')
+    router.back('/(tabs)')
   } 
 
   if (!loaded) {

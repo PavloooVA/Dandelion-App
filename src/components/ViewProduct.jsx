@@ -1,5 +1,5 @@
+import { useEffect, useState } from 'react'
 import { View, Text, Pressable } from 'react-native'
-import React, { useEffect, useState } from 'react'
 import Product from './Product'
 import { MinusIcon, PlusIcon } from './Icons'
 
@@ -31,7 +31,7 @@ export default function ViewProduct({product, onQuantityChange, resetQuantity}) 
   }
 
   return (
-    <View className="flex rounded-lg bg-dan-blue-500 p-2 mb-8 w-48">
+    <View className="flex justify-between rounded-lg bg-dan-blue-500 p-2 mb-8 w-48">
       <Product product={product}/>
       <View className='flex flex-row bg-white items-center rounded-2xl justify-evenly mx-4'>
         <Pressable

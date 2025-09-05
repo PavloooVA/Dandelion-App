@@ -1,16 +1,16 @@
-import { View, Text, ScrollView, ActivityIndicator } from 'react-native'
-import React, { useState } from 'react'
+import { useState } from 'react'
+import { View, Text, ScrollView } from 'react-native'
+import { useForm, Controller} from 'react-hook-form'
+import * as ImagePicker from 'expo-image-picker'
 import Screen from '../../components/ScreenLayout'
-import { AddImage, AlertIcon, DollarIcon, DoneIcon, ProductIcon, SaveIcon } from '../../components/Icons'
 import InputProduct from '../../components/InputProduct'
 import ImageSelected from '../../components/ImageSelected'
 import ActionButton from '../../components/ActionButton'
-import { useForm, Controller} from 'react-hook-form'
 import ModalAlert from '../../components/ModalAlert'
-import { supabase } from '../../lib/supabase.config'
-import * as ImagePicker from 'expo-image-picker'
 import LoadIndicator from '../../components/LoadIndicator'
 import ModalAction from '../../components/ModalAction'
+import { AddImage, AlertIcon, DollarIcon, DoneIcon, ProductIcon, SaveIcon } from '../../components/Icons'
+import { supabase } from '../../lib/supabase.config'
 
 export default function CreateProducts() {
   const [showModal, setShowModal] = useState(false)

@@ -1,9 +1,6 @@
 import { View, Text, Pressable } from 'react-native'
-import React from 'react'
 
 export default function ActionButton({children, label, bgColor, primary = true, onPress, disabled = false}) {
-
-  //const styles = {flexDirection: 'row', borderRadius: 6, marginHorizontal: 12, marginTop: 6, justifyContent: 'center', alignItems: 'center'}
 
   return (
     <View className="items-center">
