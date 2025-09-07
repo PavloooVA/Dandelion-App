@@ -5,8 +5,8 @@ import Screen from '../components/ScreenLayout'
 import ModalAlert from '../components/ModalAlert'
 import { AlertIcon, DoneIcon } from '../components/Icons'
 import LoadIndicator from '../components/LoadIndicator'
-import { useOrderState } from '../hooks/useOrderState'
 import saveOrderToCSV from '../lib/toCsv'
+import { useOrderState } from '../context/OrderContext'
 
 export default function OrderScreen() {
   const router = useRouter()
@@ -48,11 +48,6 @@ export default function OrderScreen() {
     }
   }, [params.orderData, loaded])
 
-  useEffect(() => {
-    return () => {
-      orderState.clearOrder()
-    }
-  }, [])
 
   const confirmOrder = async() => {
     try {
@@ -60,7 +55,7 @@ export default function OrderScreen() {
 
       if (saved) {
         console.log('Orden guardada');
-        modalContent('ARCHIVO GUARDADO', 'El archivo se ha guardado en /Documents/DandelionOrders', 'success')
+        modalContent('ARCHIVO GUARDADO', 'El archivo se ha guardado en la ubicacion seleccionada', 'success')
         setShowModal(!showModal)
         
       }
@@ -72,6 +67,7 @@ export default function OrderScreen() {
 
   const navigateProducts = () => {
     setShowModal(!showModal)
+    orderState.clearOrder()
     router.back('/(tabs)')
   } 
 

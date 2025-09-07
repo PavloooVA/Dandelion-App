@@ -1,9 +1,13 @@
 import { Image, View } from "react-native";
 import { Stack } from "expo-router";
+import { OrderProvider } from "../context/OrderContext";
 import '../../global.css'
+import { StatusBar } from "expo-status-bar";
 
 export default function Layout() {
   return (
+    <OrderProvider>
+    <StatusBar style="auto"/>
     <View className='flex-1'>
       <Stack
       
@@ -20,5 +24,6 @@ export default function Layout() {
 
       />
     </View>
+    </OrderProvider>
   )
 }

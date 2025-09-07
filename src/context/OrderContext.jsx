@@ -1,6 +1,8 @@
-import { useState, useCallback } from "react"
+import React, { createContext, useContext, useState, useCallback } from 'react'
 
-export const useOrderState = () => {
+const OrderContext = createContext()
+
+export const OrderProvider = ({ children }) => {
   const [orderItems, setOrderItems] = useState([])
   const [resetQuantity, setResetQuantity] = useState(0)
 
@@ -29,7 +31,7 @@ export const useOrderState = () => {
   }, [])
 
   const clearOrder = useCallback(() => {
-    setOrderItems([]);
+    setOrderItems([])
     setResetQuantity(prev => prev + 1)
   }, [])
 
@@ -41,13 +43,25 @@ export const useOrderState = () => {
     return orderItems.reduce((count, item) => count + item.quantity, 0)
   }
 
-  return {
-    orderItems,
-    resetQuantity,
-    addToOrder,
-    removeFromOrder,
-    clearOrder,
-    getTotal,
-    getItemCount
+  return (
+    <OrderContext.Provider value={{
+      orderItems,
+      resetQuantity,
+      addToOrder,
+      removeFromOrder,
+      clearOrder,
+      getTotal,
+      getItemCount
+    }}>
+      {children}
+    </OrderContext.Provider>
+  )
+}
+
+export const useOrderState = () => {
+  const context = useContext(OrderContext)
+  if (!context) {
+    throw new Error('useOrderState must be used within an OrderProvider')
   }
+  return context
 }

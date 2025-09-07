@@ -31,7 +31,7 @@ export default function ViewProduct({product, onQuantityChange, resetQuantity}) 
   }
 
   return (
-    <View className="flex justify-between rounded-lg bg-dan-blue-500 p-2 mb-8 w-48">
+    <View className="flex justify-between rounded-lg shadow-xl shadow-dan-blue-600 bg-dan-blue-500 p-2 mb-8 w-48">
       <Product product={product}/>
       <View className='flex flex-row bg-white items-center rounded-2xl justify-evenly mx-4'>
         <Pressable

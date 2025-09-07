@@ -5,7 +5,7 @@ import Screen from '../../components/ScreenLayout'
 import ViewProduct from '../../components/ViewProduct'
 import LoadIndicator from '../../components/LoadIndicator'
 import OrderBar from '../../components/OrderBar'
-import { useOrderState } from '../../hooks/useOrderState'
+import { useOrderState } from '../../context/OrderContext'
 import { supabase } from '../../lib/supabase.config'
 
 export default function Index() {

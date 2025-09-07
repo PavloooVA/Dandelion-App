@@ -8,7 +8,7 @@ export default {
     owner: 'jpablovc',
     name: 'Dandelion',
     scheme: 'dandelion',
-    userInterfaceStyle: "light",
+    userInterfaceStyle: "automatic",
     version: "1.0.0",
     orientation: "portrait",
     icon: "./assets/dandelion.png",
