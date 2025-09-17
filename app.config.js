@@ -4,6 +4,7 @@ dotenv.config()
 
 export default {
   expo: {
+    sdkVersion: '53.0.0',
     slug: 'dandelion',
     owner: 'jpablovc',
     name: 'Dandelion',

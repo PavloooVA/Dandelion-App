@@ -6,7 +6,7 @@ export default function ConfigProduct({product}) {
   return (
     <Link href={`/${product.id}`} asChild>
       <Pressable 
-        className="active:opacity-80 flex rounded-lg bg-dan-blue-500 p-2 mb-8 w-48" 
+        className="active:opacity-80 flex rounded-lg bg-dan-blue-500 border-2 border-white p-2 mb-8 w-48" 
       >
         <Product product={product}/>
       </Pressable>

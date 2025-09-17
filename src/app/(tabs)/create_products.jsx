@@ -65,7 +65,10 @@ export default function CreateProducts() {
   const uploadImage = async (uri, productData) => {
     try {
       const fileExt = uri.split('.').pop()
-      const fileName = `${productData.product}_${Date.now()}.${fileExt}`
+      const fileName = productData.product.toLowerCase()
+      .replace(/\s+/g, '_')
+      .replace(/[^a-zA-Z0-9_.-]/g, '')
+      + '_' + Date.now() + '.'+ fileExt;
 
       const formData = new FormData();
       formData.append('file', {
@@ -227,7 +230,7 @@ export default function CreateProducts() {
 
               render={({ field: {onChange, value} }) => (
                 <InputProduct 
-                  label={' 00'} 
+                  label={' 00.00'} 
                   inputMode={false} 
                   keyType={false}
                   value={value}

@@ -90,8 +90,10 @@ export default function ProductDetail() {
 
     try {
       const fileExt = uri.split('.').pop()
-      const fileName = `${newProductData.product}_${Date.now()}.${fileExt}`
-
+      const fileName = newProductData.product.toLowerCase()
+      .replace(/\s+/g, '_')
+      .replace(/[^a-zA-Z0-9_.-]/g, '')
+      + '_' + Date.now() + '.' + fileExt;
 
       const formData = new FormData();
       formData.append('file', {

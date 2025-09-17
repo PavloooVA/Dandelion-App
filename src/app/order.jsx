@@ -3,10 +3,12 @@ import { View, Text, ScrollView, Pressable } from 'react-native'
 import { useRouter, useLocalSearchParams } from 'expo-router'
 import Screen from '../components/ScreenLayout'
 import ModalAlert from '../components/ModalAlert'
-import { AlertIcon, DoneIcon } from '../components/Icons'
+import { AlertIcon, DollarIcon, DoneIcon } from '../components/Icons'
 import LoadIndicator from '../components/LoadIndicator'
 import saveOrderToCSV from '../lib/toCsv'
 import { useOrderState } from '../context/OrderContext'
+import InputProduct from '../components/InputProduct'
+import { Controller, useForm } from 'react-hook-form'
 
 export default function OrderScreen() {
   const router = useRouter()
@@ -17,6 +19,16 @@ export default function OrderScreen() {
     title: '',
     message: '',
     type: 'success'
+  })
+
+  const {
+    control,
+    handleSubmit,
+    reset
+  } = useForm({
+    defaultValues: {
+      extras: 0
+    }
   })
   
   const [orderItems, setOrderItems] = useState([])
@@ -49,24 +61,24 @@ export default function OrderScreen() {
   }, [params.orderData, loaded])
 
 
-  const confirmOrder = async() => {
+  const confirmOrder = async(extras) => {
     try {
-      const saved = await saveOrderToCSV(orderItems, total)
+      const extrasAmount = parseFloat(extras.extras || 0)
+      const finalTotal = parseFloat(total) + extrasAmount
+      const saved = await saveOrderToCSV(orderItems, finalTotal, extrasAmount)
 
       if (saved) {
-        console.log('Orden guardada');
         modalContent('ARCHIVO GUARDADO', 'El archivo se ha guardado en la ubicacion seleccionada', 'success')
         setShowModal(!showModal)
-        
       }
     } catch (error) {
-      console.log('error al guardar orden', error);
       modalContent('ERROR AL GUARDAR ARCHIVO', 'Ocurrio un error inesperado', 'error')
     }
   }
 
   const navigateProducts = () => {
     setShowModal(!showModal)
+    reset()
     orderState.clearOrder()
     router.back('/(tabs)')
   } 
@@ -103,8 +115,28 @@ export default function OrderScreen() {
             </Text>
           </View>
 
-
           <ScrollView className="flex-1 mx-4" showsVerticalScrollIndicator={false}>
+
+            <View className='bg-white items-center my-4 py-2 rounded-md'>
+              <Text className='font-bold text-gray-700'>Extras (Opcional)</Text>
+              <Controller
+                control={control}
+                name='extras'
+                render={({ field: {onChange, value = 0} }) => (
+                  <InputProduct
+                      label={' 00.00'}
+                      inputMode={false} 
+                      keyType={false}
+                      value={value}
+                      onChangeText={onChange}
+                  >
+                    <DollarIcon color={"#224c7a"} size={24} className="p-2"/>
+                  </InputProduct>
+                )}
+              />
+
+            </View>
+
             <View className="bg-white rounded-lg shadow-sm overflow-hidden">
 
               <View className="bg-gray-100 p-3">
@@ -140,18 +172,38 @@ export default function OrderScreen() {
 
               <View className="bg-dan-blue-600 p-4">
                 <View className="flex-row justify-between items-center">
+                  <Text className="text-white font-bold text-lg">EXTRAS:</Text>
+                  <Controller
+                    control={control}
+                    name='extras' 
+                    render={({field: {value = 0}}) => (
+                      <Text className="text-white font-bold text-2xl">
+                        ${parseFloat(value || 0).toFixed(2)}
+                      </Text>
+                    )}
+                  />
+                </View>
+                <View className="flex-row justify-between items-center">
                   <Text className="text-white font-bold text-lg">TOTAL:</Text>
-                  <Text className="text-white font-bold text-2xl">
-                    ${total.toFixed(2)}
-                  </Text>
+                  <Controller
+                    control={control}
+                    name='extras' 
+                    render={({field: {value = 0}}) => (
+                      <Text className="text-white font-bold text-2xl">
+                        ${(parseFloat(total) + parseFloat(value || 0)).toFixed(2)}
+                      </Text>
+                    )}
+                  />
                 </View>
               </View>
             </View>
 
+
+
             <View className="p-4 mt-6 bg-white rounded-xl border-gray-200">
               <Pressable 
                 className="bg-dan-blue-600 p-4 rounded-lg active:opacity-80"
-                onPress={confirmOrder}
+                onPress={handleSubmit(confirmOrder)}
               >
                 <Text className="text-white font-bold text-center text-lg">
                   Confirmar Orden

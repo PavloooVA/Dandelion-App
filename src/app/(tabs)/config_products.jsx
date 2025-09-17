@@ -43,7 +43,7 @@ export default function ConfigProducts () {
     <Screen>
       <View className="mb-4 pt-4 justify-center items-center">
         <Text className="font-bold text-2xl">Configuración de Productos</Text>
-        <Text className="pt-2 text-base">Oprime el producto para abrir la configuración</Text>
+        <Text className="pt-2 text-base">Presiona el producto para abrir la configuración</Text>
       </View>
       { products.length === 0 ? (
         <View className="flex-1 justify-center items-center">
